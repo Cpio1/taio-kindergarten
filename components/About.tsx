@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Clock, Languages, Soup, Users, Baby } from "lucide-react";
 import type { SiteMedia } from "@/lib/media";
 import { Cloud, Sparkle, Star } from "./Decorations";
@@ -15,17 +16,18 @@ const tones = [
   "bg-sky-soft text-sky-darker",
 ];
 
-export default function About({ video }: { video: SiteMedia["video"] }) {
+export default function About({ video, image }: { video: SiteMedia["video"]; image: SiteMedia["aboutImage"] }) {
   const { t } = useLang();
+  const hasMedia = Boolean(video || image);
 
   return (
     <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden py-16 sm:py-24">
-      <Cloud className="animate-float-slow absolute top-10 right-[4%] -z-10 w-28" color="#E6F6FC" />
+      <Cloud className="animate-float-slow absolute top-10 right-[4%] -z-10 w-20 sm:w-28" color="#E6F6FC" />
       <Sparkle className="absolute bottom-12 left-[5%] -z-10 w-6 opacity-70" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className={`grid items-center gap-10 ${video ? "lg:grid-cols-2 lg:gap-14" : ""}`}>
-          <Reveal className={video ? "text-center lg:text-left" : "mx-auto max-w-3xl text-center"}>
+        <div className={`grid items-center gap-10 ${hasMedia ? "lg:grid-cols-2 lg:gap-14" : ""}`}>
+          <Reveal className={hasMedia ? "text-center lg:text-left" : "mx-auto max-w-3xl text-center"}>
             <span className="kicker">{t.about.kicker}</span>
             <h2 id="about-title" className="section-title">
               {t.about.title}
@@ -34,19 +36,35 @@ export default function About({ video }: { video: SiteMedia["video"] }) {
             <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-[1.05rem]">{t.about.p2}</p>
           </Reveal>
 
-          {video && (
+          {hasMedia && (
             <Reveal from="scale" className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div className="absolute -inset-3 -z-10 -rotate-2 rounded-[2.5rem] bg-sky" />
-              <video
-                className="aspect-video w-full rounded-[2.25rem] border-4 border-white bg-sky-soft object-cover shadow-lift"
-                controls
-                playsInline
-                preload="metadata"
-                aria-label={t.about.videoLabel}
-              >
-                <source src={video.src} type={video.type} />
-              </video>
-              <Star className="animate-float absolute -top-4 -left-3 w-9" />
+              <div className="absolute -inset-2 -z-10 -rotate-2 rounded-[2.5rem] bg-sky sm:-inset-3" />
+              {video ? (
+                <video
+                  className="aspect-video w-full rounded-[2.25rem] border-4 border-white bg-sky-soft object-cover shadow-lift"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={t.about.videoLabel}
+                >
+                  <source src={video.src} type={video.type} />
+                </video>
+              ) : (
+                image && (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2.25rem] border-4 border-white bg-sky-soft shadow-lift">
+                    <Image
+                      src={image}
+                      alt={t.about.imageAlt}
+                      fill
+                      sizes="(min-width: 1152px) 540px, (min-width: 1024px) 46vw, (min-width: 640px) 512px, 92vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )
+              )}
+              <Star className="animate-float absolute -top-3 -left-2 w-7 sm:-top-4 sm:-left-3 sm:w-9" />
             </Reveal>
           )}
         </div>

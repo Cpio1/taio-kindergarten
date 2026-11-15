@@ -12,7 +12,7 @@ import SkipLink from "@/components/SkipLink";
 import { getSiteMedia } from "@/lib/media";
 
 export default function Home() {
-  const { hero, video, logo, food, gallery } = getSiteMedia();
+  const { hero, video, aboutImage, logo, food, gallery } = getSiteMedia();
 
   return (
     <LanguageProvider>
@@ -20,7 +20,7 @@ export default function Home() {
       <Header logo={logo} />
       <main id="main">
         <Hero image={hero} logo={logo} />
-        <About video={video} />
+        <About video={video} image={aboutImage} />
         <Groups />
         <Food images={food} />
         <Gallery images={gallery} />

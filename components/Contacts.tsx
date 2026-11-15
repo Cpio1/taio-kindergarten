@@ -29,7 +29,7 @@ export default function Contacts() {
       aria-labelledby="contacts-title"
       className="relative isolate overflow-hidden bg-gradient-to-b from-white to-sky-soft py-16 sm:py-24"
     >
-      <Cloud className="animate-drift absolute bottom-10 -left-10 -z-10 w-40" />
+      <Cloud className="animate-drift absolute bottom-10 -left-10 -z-10 w-28 sm:w-40" />
       <Star className="animate-twinkle absolute top-16 right-[6%] -z-10 w-7" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

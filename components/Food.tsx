@@ -24,7 +24,7 @@ export default function Food({ images }: { images: string[] }) {
               photos.length ? "" : "mx-auto w-full max-w-3xl"
             }`}
           >
-            <Star className="absolute -top-3 -right-3 w-20 opacity-60" color="#FFE6AE" />
+            <Star className="absolute -top-3 -right-3 w-14 opacity-60 sm:w-20" color="#FFE6AE" />
             <div className={`flex flex-col gap-7 ${photos.length ? "" : "sm:flex-row sm:items-center"}`}>
               <div className="flex shrink-0 items-center gap-4">
                 <span className="relative grid h-24 w-24 place-items-center rounded-full bg-white shadow-soft">

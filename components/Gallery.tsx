@@ -74,7 +74,7 @@ export default function Gallery({ images }: { images: string[] }) {
       aria-labelledby="gallery-title"
       className="relative isolate overflow-hidden bg-gradient-to-b from-white via-sky-soft/70 to-white py-16 sm:py-24"
     >
-      <Cloud className="animate-float-slow absolute top-14 -left-8 -z-10 w-32" />
+      <Cloud className="animate-float-slow absolute top-14 -left-8 -z-10 w-24 sm:w-32" />
       <Star className="animate-twinkle absolute right-[7%] bottom-14 -z-10 w-7" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -121,7 +121,7 @@ export default function Gallery({ images }: { images: string[] }) {
                       lastTrigger.current = e.currentTarget;
                       setCurrent(i);
                     }}
-                    className={`group relative block aspect-[4/3.6] w-full overflow-hidden rounded-[1.5rem] shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:rounded-[1.75rem] ${
+                    className={`group relative block aspect-square w-full overflow-hidden rounded-[1.5rem] shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:rounded-[1.75rem] ${
                       tiles[i % tiles.length]
                     }`}
                     aria-label={t.gallery.open(i + 1)}

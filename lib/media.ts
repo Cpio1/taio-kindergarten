@@ -6,7 +6,7 @@ import path from "node:path";
  * Тек шынымен бар файлдар қолданылады — бос немесе сынған карточкалар болмайды.
  *
  * public/images/main-page.(jpg|png|webp)   — басты экран суреті
- * public/images/main-page2.(mp4|webm|mov)  — «Біз туралы» бейнесі
+ * public/images/main-page2.(mp4|webm|mov|jpg|png|webp) — «Біз туралы» бейнесі немесе суреті
  * public/images/logo.(svg|png|webp|jpg)    — логотип (шапка + favicon)
  * public/images/food-*.(jpg|png|webp)      — «Тамақтану» бөлімінің суреттері
  * public/images/* (қалғандары)              — галерея
@@ -21,6 +21,7 @@ const LOGO_EXT = /\.(svg|png|webp|jpe?g)$/i;
 export type SiteMedia = {
   hero: string | null;
   video: { src: string; type: string } | null;
+  aboutImage: string | null;
   logo: string | null;
   food: string[];
   gallery: string[];
@@ -84,6 +85,8 @@ export function getSiteMedia(): SiteMedia {
       }
     : null;
 
+  const aboutImage = video ? null : findIn(["main-page2"], IMAGE_EXT);
+
   const reserved = new Set(["main-page", "main-page2", "logo"]);
   const images = files.filter((f) => IMAGE_EXT.test(f) && !reserved.has(base(f)));
   const isFood = (f: string) => /^(food|tamaq|pitanie)/i.test(f);
@@ -91,6 +94,7 @@ export function getSiteMedia(): SiteMedia {
   cache = {
     hero,
     video,
+    aboutImage,
     logo,
     food: images.filter(isFood).map((f) => url("/images", f)),
     gallery: images.filter((f) => !isFood(f)).map((f) => url("/images", f)),

@@ -24,8 +24,8 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
       className="relative isolate overflow-hidden bg-gradient-to-b from-sky-soft via-white to-white pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
     >
       {/* Декор */}
-      <Cloud className="animate-drift absolute top-24 -left-10 -z-10 w-36 opacity-90 sm:w-48" />
-      <Cloud className="animate-drift absolute top-40 right-[-3rem] -z-10 w-40 opacity-80 [animation-delay:-6s] sm:w-56" />
+      <Cloud className="animate-drift absolute top-24 -left-10 -z-10 w-24 opacity-90 sm:w-40 lg:w-48" />
+      <Cloud className="animate-drift absolute top-40 right-[-3rem] -z-10 w-28 opacity-80 [animation-delay:-6s] sm:w-44 lg:w-56" />
       <Star className="animate-twinkle absolute top-32 left-[46%] -z-10 hidden w-6 lg:block" />
       <Sparkle className="animate-twinkle absolute bottom-16 left-[8%] -z-10 w-5 [animation-delay:-1.4s]" />
       <div className="absolute bottom-0 left-1/2 -z-20 h-48 w-[110%] -translate-x-1/2 rounded-[50%] bg-mint-soft opacity-80 blur-3xl" />
@@ -88,14 +88,14 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
         >
           <div className="absolute -inset-3 -z-10 rotate-3 rounded-[2.75rem] bg-butter sm:-inset-4" />
           <div className="absolute -inset-3 -z-10 -rotate-2 rounded-[2.75rem] bg-mint/70 sm:-inset-4" />
-          <div className="relative aspect-[4/3.4] overflow-hidden rounded-[2.5rem] border-4 border-white bg-sky shadow-lift">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-4 border-white bg-sky shadow-lift">
             {image ? (
               <Image
                 src={image}
                 alt={t.hero.imageAlt}
                 fill
                 priority
-                sizes="(min-width: 1024px) 540px, (min-width: 640px) 448px, 92vw"
+                sizes="(min-width: 1024px) 560px, (min-width: 640px) 448px, 92vw"
                 className="object-cover"
               />
             ) : (
@@ -114,7 +114,7 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
               </div>
             )}
           </div>
-          <Star className="animate-float absolute -top-5 -right-2 w-10 sm:w-12" />
+          <Star className="animate-float absolute -top-4 -right-1 w-8 sm:-top-5 sm:-right-2 sm:w-12" />
           <Sparkle className="animate-twinkle absolute -bottom-4 -left-3 w-7" color="#7CC9E6" />
         </motion.div>
       </div>
