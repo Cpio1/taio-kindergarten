@@ -4,14 +4,14 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · ҚАЗ / РУС · ә
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # production сборка
+npm run dev     # http://localhost:3000/taio-kindergarten
+npm run build   # статикалық сборка → out/
 ```
 
 ## Файлдарды қосу (`public/images`)
 
 Файлдар build кезінде автоматты түрде табылады; жоқ файлдар үшін бос/сынған блок көрсетілмейді.
-Файл қосқаннан кейін сайтты қайта жариялаңыз (Vercel-ге push / redeploy).
+Файл қосқаннан кейін сайтты қайта жариялаңыз (`main` тармағына `git push`).
 
 | Файл | Қайда шығады |
 |---|---|
@@ -29,7 +29,10 @@ npm run build   # production сборка
 
 Мәтіндер (қазақша және орысша) — `lib/i18n.ts`.
 
-## Vercel
+## Жариялау — GitHub Pages
 
-Жобаны Vercel-ге импорттаңыз (Framework: Next.js, қосымша баптаусыз).
-Өз доменіңіз болса, `NEXT_PUBLIC_SITE_URL=https://domain.kz` айнымалысын қосыңыз (SEO, sitemap үшін).
+`main` тармағына әр `git push` жасалғанда `.github/workflows/deploy.yml` сайтты жинап, жариялайды:
+https://cpio1.github.io/taio-kindergarten/
+
+Өз доменіңізге көшсеңіз, `lib/base-path.ts` ішіндегі `BASE_PATH` мәнін `""` деп өзгертіп,
+`NEXT_PUBLIC_SITE_URL=https://domain.kz` айнымалысын қосыңыз (SEO, sitemap үшін).

@@ -67,7 +67,8 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    /* бекітілген шапканың биіктігі: толқынды жиек соның астында қалады */
+    scroll-padding-top: 3.5rem;
     -webkit-text-size-adjust: 100%;
     background: #ffffff;
   }
@@ -135,7 +136,23 @@
 }
 
 @utility section-title {
-  @apply mt-3 text-[1.75rem] leading-tight font-bold text-ink sm:text-4xl;
+  @apply mt-2.5 text-[1.6rem] leading-tight font-bold text-ink sm:text-[2rem];
+}
+
+/* Бөлімнің тік шегіністері: жоғарғысы толқынды жиек пен шапкадан кейін тақырыпты ашық қалдырады */
+@utility section-pad {
+  @apply pt-14 pb-12 sm:pt-16 sm:pb-16;
+}
+
+/* Галерея элементі: ені --ratio (ені/биіктігі) мәніне пропорционал өседі */
+@utility gallery-item {
+  --row: 8.5rem;
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  max-width: calc(var(--ratio) * 23rem);
+  aspect-ratio: var(--ratio);
+  @media (width >= 48rem) {
+    --row: 15.5rem;
+  }
 }
 
 @utility card {

@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { dictionaries, type Dict, type Lang } from "@/lib/i18n";
 
@@ -43,7 +44,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <LanguageContext.Provider value={{ lang, t: dictionaries[lang], setLang }}>{children}</LanguageContext.Provider>
+    <LanguageContext.Provider value={{ lang, t: dictionaries[lang], setLang }}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LanguageContext.Provider>
   );
 }
 

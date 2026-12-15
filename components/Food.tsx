@@ -1,54 +1,75 @@
 "use client";
 
 import Image from "next/image";
-import { MessageCircle, Soup } from "lucide-react";
+import { Apple, Cookie, MessageCircle, Milk, Soup } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
-import { Sparkle, Star } from "./Decorations";
+import { Leaf, Sparkle } from "./Decorations";
 import { useLang } from "./LanguageProvider";
 import Reveal from "./Reveal";
+import { ShapeBadge, ShapeFrame, type BadgeShape, type FrameShape } from "./Shapes";
 
-const dotColors = ["bg-sky", "bg-mint", "bg-butter", "bg-sky"];
+/** Тәрелкенің айналасындағы төрт белгіше — күніне төрт мезгіл */
+const meals: { Icon: typeof Apple; shape: BadgeShape; className: string }[] = [
+  { Icon: Milk, shape: "drop", className: "top-0 left-2 fill-sky text-sky-darker" },
+  { Icon: Soup, shape: "cloud", className: "top-1 right-0 fill-white text-mint-deep" },
+  { Icon: Apple, shape: "flower", className: "bottom-1 left-0 fill-mint text-mint-deep" },
+  { Icon: Cookie, shape: "pebble", className: "right-2 bottom-0 fill-butter text-ink" },
+];
+
+const photoShapes: FrameShape[] = ["leaf", "arch", "blob", "leafAlt"];
+
+function Plate() {
+  return (
+    <div aria-hidden className="relative h-52 w-64 shrink-0 sm:h-60 sm:w-72">
+      <svg viewBox="0 0 280 220" className="absolute inset-0 h-full w-full">
+        <ellipse cx="140" cy="118" rx="84" ry="84" fill="#263548" opacity=".07" />
+        <circle cx="140" cy="110" r="82" fill="#FFF" />
+        <circle cx="140" cy="110" r="70" fill="none" stroke="#FFE6AE" strokeWidth="4" strokeDasharray="1 11" strokeLinecap="round" />
+        <circle cx="140" cy="110" r="55" fill="#FFF5DC" />
+        <text x="140" y="133" textAnchor="middle" fontSize="68" fontWeight="800" fill="#B7791F" className="font-display">
+          4
+        </text>
+      </svg>
+      {meals.map(({ Icon, shape, className }) => (
+        <ShapeBadge key={shape} shape={shape} className={`absolute! h-14 w-14 sm:h-16 sm:w-16 ${className}`}>
+          <Icon className="h-6 w-6" />
+        </ShapeBadge>
+      ))}
+    </div>
+  );
+}
 
 export default function Food({ images }: { images: string[] }) {
   const { t } = useLang();
   const photos = images.slice(0, 4);
 
   return (
-    <section id="food" aria-labelledby="food-title" className="relative isolate overflow-hidden py-16 sm:py-24">
-      <Sparkle className="animate-twinkle absolute top-16 right-[8%] -z-10 w-6" color="#FFD27A" />
+    <section id="food" aria-labelledby="food-title" className="section-pad relative isolate overflow-hidden">
+      <Sparkle className="animate-twinkle absolute top-14 right-[5%] -z-10 hidden w-6 lg:block" color="#FFD27A" />
+      <Leaf className="animate-float-slow absolute bottom-16 left-[4%] -z-10 hidden w-9 xl:block" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className={`grid items-center gap-10 ${photos.length ? "lg:grid-cols-[1fr_1.1fr] lg:gap-14" : ""}`}>
           <Reveal
-            className={`relative overflow-hidden rounded-[2.25rem] bg-butter-soft p-7 sm:p-10 ${
-              photos.length ? "" : "mx-auto w-full max-w-3xl"
+            className={`relative rounded-[3.5rem_2rem_4rem_2.5rem] bg-butter-soft px-5 py-7 sm:rounded-[7rem_4rem_8rem_5rem] sm:px-12 sm:py-9 ${
+              photos.length ? "" : "mx-auto w-full max-w-4xl"
             }`}
           >
-            <Star className="absolute -top-3 -right-3 w-14 opacity-60 sm:w-20" color="#FFE6AE" />
-            <div className={`flex flex-col gap-7 ${photos.length ? "" : "sm:flex-row sm:items-center"}`}>
-              <div className="flex shrink-0 items-center gap-4">
-                <span className="relative grid h-24 w-24 place-items-center rounded-full bg-white shadow-soft">
-                  <span className="font-display text-5xl font-bold text-butter-deep">4</span>
-                  <Soup className="absolute -right-1 -bottom-1 h-9 w-9 rounded-full bg-butter p-1.5 text-ink" aria-hidden />
-                </span>
-                <div aria-hidden className="flex gap-1.5">
-                  {dotColors.map((c, i) => (
-                    <span key={i} className={`h-3 w-3 rounded-full ${c}`} />
-                  ))}
-                </div>
-              </div>
-              <div className={photos.length ? "" : "text-center sm:text-left"}>
+            <Leaf className="absolute -top-3 right-10 w-9 sm:right-20 sm:w-11" />
+            <div className={`flex flex-col items-center gap-5 ${photos.length ? "" : "md:flex-row md:gap-12"}`}>
+              <Plate />
+              <div className={photos.length ? "" : "text-center md:text-left"}>
                 <span className="kicker bg-white!">{t.food.kicker}</span>
                 <h2 id="food-title" className="section-title">
                   {t.food.title}
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-[1.05rem]">{t.food.text}</p>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">{t.food.text}</p>
                 <p className="mt-2 text-[0.95rem] text-ink-soft">{t.food.note}</p>
                 <a
                   href={siteConfig.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-whatsapp mt-6"
+                  className="btn-whatsapp mt-5"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden />
                   {t.food.ask}
@@ -65,17 +86,19 @@ export default function Food({ images }: { images: string[] }) {
                   key={src}
                   from="scale"
                   delay={i * 0.07}
-                  className={`relative overflow-hidden rounded-[1.75rem] bg-butter-soft shadow-soft ${
+                  className={`${
                     photos.length === 3 && i === 0 ? "col-span-2 aspect-[2/1]" : photos.length === 1 ? "aspect-[4/3]" : "aspect-square"
                   }`}
                 >
-                  <Image
-                    src={src}
-                    alt={t.food.imageAlt(i + 1)}
-                    fill
-                    sizes="(min-width: 1024px) 300px, 50vw"
-                    className="object-cover transition-transform duration-700 hover:scale-105"
-                  />
+                  <ShapeFrame shape={photoShapes[i]} className="h-full w-full">
+                    <Image
+                      src={src}
+                      alt={t.food.imageAlt(i + 1)}
+                      fill
+                      sizes="(min-width: 1024px) 300px, 50vw"
+                      className="object-cover"
+                    />
+                  </ShapeFrame>
                 </Reveal>
               ))}
             </ul>

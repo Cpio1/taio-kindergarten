@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { motion } from "motion/react";
+import type { CSSProperties, ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -9,26 +9,28 @@ type RevealProps = {
   delay?: number;
   from?: "up" | "left" | "right" | "scale";
   as?: "div" | "li" | "article";
+  style?: CSSProperties;
 };
 
-/** Айналдыру кезінде жұмсақ пайда болу (prefers-reduced-motion қолдауымен) */
-export default function Reveal({ children, className, delay = 0, from = "up", as = "div" }: RevealProps) {
-  const reduce = useReducedMotion();
-  const offsets = {
-    up: { y: 24 },
-    left: { x: -28 },
-    right: { x: 28 },
-    scale: { scale: 0.94 },
-  } as const;
+const offsets = {
+  up: { y: 20 },
+  left: { x: -24 },
+  right: { x: 24 },
+  scale: { scale: 0.95 },
+} as const;
+
+/** Айналдыру кезінде жұмсақ пайда болу (reduced-motion — LanguageProvider ішіндегі MotionConfig арқылы) */
+export default function Reveal({ children, className, delay = 0, from = "up", as = "div", style }: RevealProps) {
   const Tag = motion[as];
 
   return (
     <Tag
       className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, ...offsets[from] }}
+      style={style}
+      initial={{ opacity: 0, ...offsets[from] }}
       whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "0px 0px -50px 0px" }}
-      transition={{ duration: reduce ? 0.2 : 0.65, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </Tag>

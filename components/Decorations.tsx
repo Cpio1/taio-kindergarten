@@ -42,6 +42,70 @@ export function Moon({ color = "#FFE6AE", ...props }: DecoProps) {
   );
 }
 
+export function Flower({ color = "#FFFFFF", center = "#FFD27A", ...props }: DecoProps & { center?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" {...deco} {...props}>
+      {[0, 72, 144, 216, 288].map((r) => (
+        <ellipse key={r} cx="24" cy="12.5" rx="8" ry="10.5" fill={color} transform={`rotate(${r} 24 24)`} />
+      ))}
+      <circle cx="24" cy="24" r="6.5" fill={center} />
+    </svg>
+  );
+}
+
+export function Sun({ color = "#FFD27A", ...props }: DecoProps) {
+  return (
+    <svg viewBox="0 0 48 48" {...deco} {...props}>
+      <circle cx="24" cy="24" r="11" fill={color} />
+      <g stroke={color} strokeWidth="4" strokeLinecap="round">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((r) => (
+          <path key={r} d="M24 3.5v4.5" transform={`rotate(${r} 24 24)`} />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+export function Rainbow(props: DecoProps) {
+  return (
+    <svg viewBox="0 0 80 44" fill="none" strokeWidth="7" strokeLinecap="round" {...deco} {...props}>
+      <path d="M5 40a35 35 0 0 1 70 0" stroke="#7CC9E6" />
+      <path d="M14 40a26 26 0 0 1 52 0" stroke="#FFD27A" />
+      <path d="M23 40a17 17 0 0 1 34 0" stroke="#9BD9B2" />
+    </svg>
+  );
+}
+
+export function Balloon({ color = "#7CC9E6", ...props }: DecoProps) {
+  return (
+    <svg viewBox="0 0 36 72" {...deco} {...props}>
+      <path d="M18 42c-5 9 5 13 0 28" fill="none" stroke="#55657C" strokeOpacity=".4" strokeWidth="1.5" strokeLinecap="round" />
+      <path fill={color} d="M18 2c9 0 16 7 16 17 0 9-7 18-13 21l2 4H13l2-4C9 37 2 28 2 19 2 9 9 2 18 2Z" />
+      <path d="M9 17c0-5 3-8 7-9" fill="none" stroke="#FFF" strokeOpacity=".75" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function Leaf({ color = "#9BD9B2", ...props }: DecoProps) {
+  return (
+    <svg viewBox="0 0 48 48" {...deco} {...props}>
+      <path fill={color} d="M6 42C2 20 16 5 43 5c1 26-13 41-32 34Z" />
+      <path d="M7 43C14 30 22 22 33 15" fill="none" stroke="#FFF" strokeOpacity=".8" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function PaperPlane({ color = "#7CC9E6", ...props }: DecoProps) {
+  return (
+    <svg viewBox="0 0 96 56" {...deco} {...props}>
+      <path d="M3 46c14 10 27 4 25-6s-16-6-11 3 22 6 34-6" fill="none" stroke={color} strokeWidth="2.5" strokeDasharray="1 6" strokeLinecap="round" />
+      <path fill={color} d="M93 4 52 22l11 6Z" />
+      <path fill={color} fillOpacity=".65" d="M93 4 63 28l2 14 8-9Z" />
+      <path fill={color} d="m93 4-20 29 10 5Z" />
+    </svg>
+  );
+}
+
 /** Логотип жоқ кезде қолданылатын стандартты белгі */
 export function LogoMark({ className }: { className?: string }) {
   return (

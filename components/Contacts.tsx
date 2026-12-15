@@ -1,16 +1,31 @@
 "use client";
 
 import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from "lucide-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { siteConfig, TWO_GIS_EMBED_URL, twoGisLink } from "@/lib/site-config";
-import { Cloud, InstagramIcon, Star } from "./Decorations";
+import { Cloud, InstagramIcon, PaperPlane, Sun } from "./Decorations";
 import { useLang } from "./LanguageProvider";
 import Reveal from "./Reveal";
+import { Edge, ShapeBadge, type BadgeShape } from "./Shapes";
 
-function Row({ icon, label, tone, children }: { icon: ReactNode; label: string; tone: string; children: ReactNode }) {
+function Row({
+  icon,
+  label,
+  tone,
+  shape,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  tone: string;
+  shape: BadgeShape;
+  children: ReactNode;
+}) {
   return (
     <div className="flex gap-4">
-      <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${tone}`}>{icon}</span>
+      <ShapeBadge shape={shape} className={`h-13 w-13 ${tone}`}>
+        {icon}
+      </ShapeBadge>
       <div className="min-w-0">
         <p className="text-xs font-bold tracking-wide text-ink-soft uppercase">{label}</p>
         <div className="mt-1 text-[0.98rem] leading-relaxed text-ink">{children}</div>
@@ -27,27 +42,29 @@ export default function Contacts() {
     <section
       id="contacts"
       aria-labelledby="contacts-title"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-white to-sky-soft py-16 sm:py-24"
+      className="section-pad relative isolate overflow-hidden bg-sky-soft pb-16! sm:pb-20!"
     >
-      <Cloud className="animate-drift absolute bottom-10 -left-10 -z-10 w-28 sm:w-40" />
-      <Star className="animate-twinkle absolute top-16 right-[6%] -z-10 w-7" />
+      <Edge variant="hills" />
+      <Edge variant="wave" side="bottom" className="fill-ink" />
+      <Cloud className="animate-drift absolute top-28 left-[4%] -z-10 hidden w-28 md:block" />
+      <Sun className="animate-float-slow absolute top-20 right-[7%] -z-10 hidden w-14 md:block" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="kicker">{t.contacts.kicker}</span>
+          <span className="kicker bg-white!">{t.contacts.kicker}</span>
           <h2 id="contacts-title" className="section-title">
             {t.contacts.title}
           </h2>
-          <p className="mt-4 text-base text-ink-soft sm:text-[1.05rem]">{t.contacts.subtitle}</p>
+          <p className="mt-2 text-base text-ink-soft">{t.contacts.subtitle}</p>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
-          <Reveal from="left" className="card p-6 sm:p-8">
-            <address className="grid gap-6 not-italic">
-              <Row icon={<MapPin className="h-5 w-5" aria-hidden />} label={t.contacts.address} tone="bg-sky-soft text-sky-darker">
+        <div className="mt-7 grid gap-5 lg:grid-cols-2">
+          <Reveal from="left" className="rounded-[2.5rem_1.5rem_3rem_2rem] bg-white p-5 shadow-soft sm:rounded-[4rem_2rem_4.5rem_2.5rem] sm:p-8">
+            <address className="grid gap-4 not-italic">
+              <Row icon={<MapPin className="h-5 w-5" aria-hidden />} label={t.contacts.address} shape="drop" tone="fill-sky text-sky-darker">
                 {t.contacts.addressText}
               </Row>
-              <Row icon={<Phone className="h-5 w-5" aria-hidden />} label={t.contacts.phones} tone="bg-mint-soft text-mint-deep">
+              <Row icon={<Phone className="h-5 w-5" aria-hidden />} label={t.contacts.phones} shape="flower" tone="fill-mint text-mint-deep">
                 <ul className="grid gap-1">
                   {siteConfig.phones.map((p) => (
                     <li key={p.href}>
@@ -58,10 +75,15 @@ export default function Contacts() {
                   ))}
                 </ul>
               </Row>
-              <Row icon={<Clock className="h-5 w-5" aria-hidden />} label={t.contacts.hours} tone="bg-butter-soft text-butter-deep">
-                {t.contacts.hoursText}
+              <Row icon={<Clock className="h-5 w-5" aria-hidden />} label={t.contacts.hours} shape="sun" tone="fill-butter text-ink">
+                {t.contacts.hoursText.split(", ").map((part, i) => (
+                  <Fragment key={part}>
+                    {i > 0 && ", "}
+                    <span className="whitespace-nowrap">{part}</span>
+                  </Fragment>
+                ))}
               </Row>
-              <Row icon={<InstagramIcon className="h-5 w-5" aria-hidden />} label={t.contacts.instagram} tone="bg-sky-soft text-sky-darker">
+              <Row icon={<InstagramIcon className="h-5 w-5" aria-hidden />} label={t.contacts.instagram} shape="blob" tone="fill-sky text-sky-darker">
                 <a
                   href={siteConfig.instagram.url}
                   target="_blank"
@@ -73,7 +95,7 @@ export default function Contacts() {
               </Row>
             </address>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp flex-1">
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 {t.contacts.whatsapp}
@@ -85,7 +107,7 @@ export default function Contacts() {
             </div>
           </Reveal>
 
-          <Reveal from="right" className="card flex flex-col overflow-hidden">
+          <Reveal from="right" className="flex flex-col overflow-hidden rounded-[1.5rem_2.5rem_2rem_3rem] bg-white shadow-soft sm:rounded-[2rem_4.5rem_2.5rem_4rem]">
             {hasEmbed ? (
               <iframe
                 src={TWO_GIS_EMBED_URL}
@@ -95,15 +117,19 @@ export default function Contacts() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             ) : (
-              <div className="relative flex min-h-64 flex-1 items-center justify-center overflow-hidden bg-mint-soft">
+              <div className="relative flex min-h-56 flex-1 items-center justify-center overflow-hidden bg-mint-soft">
                 {/* Декоративті карта фоны — нақты координаттарсыз */}
                 <svg aria-hidden className="absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 400 300">
                   <path d="M-10 210 C 90 170, 160 250, 260 200 S 380 150, 420 170" stroke="#FFFFFF" strokeWidth="18" fill="none" />
                   <path d="M120 -10 C 140 80, 100 160, 150 310" stroke="#FFFFFF" strokeWidth="12" fill="none" />
                   <path d="M280 -10 C 300 90, 330 160, 300 310" stroke="#FFFFFF" strokeWidth="10" fill="none" opacity="0.8" />
                   <circle cx="330" cy="70" r="34" fill="#BDE8F6" opacity="0.8" />
-                  <rect x="30" y="40" width="60" height="44" rx="14" fill="#FFE6AE" opacity="0.8" />
-                  <rect x="180" y="240" width="70" height="40" rx="14" fill="#BDE8F6" opacity="0.6" />
+                  <path d="M36 52c14-16 46-14 56 2s-2 38-22 40-48-26-34-42Z" fill="#FFE6AE" opacity="0.9" />
+                  <path d="M184 248c16-14 52-12 64 4s-6 32-30 32-50-22-34-36Z" fill="#BDE8F6" opacity="0.7" />
+                </svg>
+                <PaperPlane className="absolute top-6 left-[12%] w-20" />
+                <svg aria-hidden viewBox="0 0 400 24" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-px h-5 w-full fill-white">
+                  <path d="M0 12C50 0 90 0 140 12S240 24 290 11S370 2 400 10V24H0Z" />
                 </svg>
                 <div className="relative flex flex-col items-center">
                   <span className="grid h-16 w-16 animate-[float_5s_ease-in-out_infinite] place-items-center rounded-full bg-sky-deep text-white shadow-lift">
@@ -115,7 +141,7 @@ export default function Contacts() {
                 </div>
               </div>
             )}
-            <div className="flex flex-col items-start gap-3 p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col items-start gap-3 p-5 sm:flex-row sm:px-8 sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-lg font-bold text-ink">{t.contacts.map}</h3>
                 {!hasEmbed && <p className="mt-1 text-sm text-ink-soft">{t.contacts.mapHint}</p>}

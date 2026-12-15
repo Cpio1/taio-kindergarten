@@ -3,17 +3,19 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Expand, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import type { Photo } from "@/lib/media";
 import { createPortal } from "react-dom";
 import { siteConfig } from "@/lib/site-config";
-import { Cloud, InstagramIcon, Sparkle, Star } from "./Decorations";
+import { Cloud, InstagramIcon, Rainbow, Sparkle, Star } from "./Decorations";
 import { useLang } from "./LanguageProvider";
 import Reveal from "./Reveal";
+import { Edge, ShapeFrame, type FrameShape } from "./Shapes";
 
 const INITIAL_COUNT = 6;
-const tiles = ["bg-sky", "bg-mint", "bg-butter"];
+const frames: FrameShape[] = ["arch", "leaf", "scallop", "cloud", "egg", "drop", "arch", "wave", "leafAlt", "blob"];
 
-export default function Gallery({ images }: { images: string[] }) {
+export default function Gallery({ images }: { images: Photo[] }) {
   const { t } = useLang();
   const [showAll, setShowAll] = useState(false);
   const [current, setCurrent] = useState<number | null>(null);
@@ -72,10 +74,11 @@ export default function Gallery({ images }: { images: string[] }) {
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-white via-sky-soft/70 to-white py-16 sm:py-24"
+      className="section-pad relative isolate overflow-hidden bg-sky-soft"
     >
-      <Cloud className="animate-float-slow absolute top-14 -left-8 -z-10 w-24 sm:w-32" />
-      <Star className="animate-twinkle absolute right-[7%] bottom-14 -z-10 w-7" />
+      <Edge variant="wave" />
+      <Cloud className="animate-float-slow absolute top-20 left-[3%] -z-10 hidden w-28 md:block" />
+      <Rainbow className="absolute top-20 right-[5%] -z-10 hidden w-24 md:block" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
@@ -86,7 +89,7 @@ export default function Gallery({ images }: { images: string[] }) {
           <h2 id="gallery-title" className="section-title">
             {t.gallery.title}
           </h2>
-          <p className="mt-3 text-base text-ink-soft sm:text-[1.05rem]">{t.gallery.subtitle}</p>
+          <p className="mt-2 text-base text-ink-soft">{t.gallery.subtitle}</p>
         </Reveal>
 
         {images.length === 0 ? (
@@ -112,39 +115,50 @@ export default function Gallery({ images }: { images: string[] }) {
           </Reveal>
         ) : (
           <>
-            <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:gap-5">
-              {visible.map((src, i) => (
-                <Reveal as="li" key={src} from="scale" delay={(i % INITIAL_COUNT) * 0.05}>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      lastTrigger.current = e.currentTarget;
-                      setCurrent(i);
-                    }}
-                    className={`group relative block aspect-square w-full overflow-hidden rounded-[1.5rem] shadow-soft transition duration-500 hover:-translate-y-1 hover:shadow-lift sm:rounded-[1.75rem] ${
-                      tiles[i % tiles.length]
-                    }`}
-                    aria-label={t.gallery.open(i + 1)}
+            {/* Қатарлар фотолардың өз пропорциясымен толтырылады — ешкім кадрдан қиылмайды */}
+            <ul className="mt-7 flex flex-wrap justify-center gap-3 sm:gap-5">
+              {visible.map((img, i) => {
+                const ratio = img.width / img.height;
+                return (
+                  <Reveal
+                    as="li"
+                    key={img.src}
+                    from="scale"
+                    delay={(i % INITIAL_COUNT) * 0.05}
+                    className="gallery-item"
+                    style={{ "--ratio": ratio } as CSSProperties}
                   >
-                    <Image
-                      src={src}
-                      alt={t.gallery.alt(i + 1)}
-                      fill
-                      sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <span className="absolute inset-0 grid place-items-center bg-ink/0 transition-colors duration-300 group-hover:bg-ink/20">
-                      <span className="grid h-11 w-11 scale-75 place-items-center rounded-full bg-white/95 text-sky-darker opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100">
-                        <Expand className="h-5 w-5" aria-hidden />
-                      </span>
-                    </span>
-                  </button>
-                </Reveal>
-              ))}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        lastTrigger.current = e.currentTarget;
+                        setCurrent(i);
+                      }}
+                      className="group relative block h-full w-full transition-transform duration-300 hover:-translate-y-1"
+                      aria-label={t.gallery.open(i + 1)}
+                    >
+                      <ShapeFrame shape={frames[i % frames.length]} className="h-full w-full" border="p-1 sm:p-1.5">
+                        <Image
+                          src={img.src}
+                          alt={t.gallery.alt(i + 1)}
+                          fill
+                          sizes="(min-width: 768px) 33vw, 50vw"
+                          className="object-cover"
+                        />
+                        <span className="absolute inset-0 grid place-items-center bg-ink/0 transition-colors duration-300 group-hover:bg-ink/20">
+                          <span className="grid h-11 w-11 scale-75 place-items-center rounded-full bg-white/95 text-sky-darker opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100">
+                            <Expand className="h-5 w-5" aria-hidden />
+                          </span>
+                        </span>
+                      </ShapeFrame>
+                    </button>
+                  </Reveal>
+                );
+              })}
             </ul>
 
             {hasMore && (
-              <div className="mt-9 flex justify-center">
+              <div className="mt-7 flex justify-center">
                 <button type="button" onClick={() => setShowAll((v) => !v)} className="btn-primary" aria-expanded={showAll}>
                   {showAll ? t.gallery.less : t.gallery.more}
                   {!showAll && (
@@ -171,6 +185,7 @@ export default function Gallery({ images }: { images: string[] }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             onClick={close}
             onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
             onTouchEnd={(e) => {
@@ -188,7 +203,7 @@ export default function Gallery({ images }: { images: string[] }) {
               transition={{ duration: 0.25 }}
             >
               <Image
-                src={images[current]}
+                src={images[current].src}
                 alt={t.gallery.alt(current + 1)}
                 fill
                 sizes="100vw"

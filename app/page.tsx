@@ -8,6 +8,8 @@ import Groups from "@/components/Groups";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import ParentsSection from "@/components/ParentsSection";
+import { ShapeDefs } from "@/components/Shapes";
 import SkipLink from "@/components/SkipLink";
 import { getSiteMedia } from "@/lib/media";
 
@@ -16,6 +18,7 @@ export default function Home() {
 
   return (
     <LanguageProvider>
+      <ShapeDefs />
       <SkipLink />
       <Header logo={logo} />
       <main id="main">
@@ -24,6 +27,7 @@ export default function Home() {
         <Groups />
         <Food images={food} />
         <Gallery images={gallery} />
+        <ParentsSection />
         <Documents />
         <Contacts />
       </main>

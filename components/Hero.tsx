@@ -1,18 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowDown, MessageCircle } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import Brand from "./Brand";
-import { Cloud, Moon, Sparkle, Star } from "./Decorations";
+import { Balloon, Cloud, Moon, Sparkle, Star, Sun } from "./Decorations";
 import { useLang } from "./LanguageProvider";
+import { Edge, ShapeFrame } from "./Shapes";
 
 export default function Hero({ image, logo }: { image: string | null; logo: string | null }) {
   const { t } = useLang();
-  const reduce = useReducedMotion();
   const fade = (delay: number) => ({
-    initial: { opacity: 0, y: reduce ? 0 : 18 },
+    initial: { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
   });
@@ -21,18 +21,17 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
     <section
       id="home"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-sky-soft via-white to-white pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-sky-soft to-sky/60 pt-24 pb-14 sm:pt-28 lg:pt-32 lg:pb-20"
     >
       {/* Декор */}
-      <Cloud className="animate-drift absolute top-24 -left-10 -z-10 w-24 opacity-90 sm:w-40 lg:w-48" />
-      <Cloud className="animate-drift absolute top-40 right-[-3rem] -z-10 w-28 opacity-80 [animation-delay:-6s] sm:w-44 lg:w-56" />
-      <Star className="animate-twinkle absolute top-32 left-[46%] -z-10 hidden w-6 lg:block" />
-      <Sparkle className="animate-twinkle absolute bottom-16 left-[8%] -z-10 w-5 [animation-delay:-1.4s]" />
-      <div className="absolute bottom-0 left-1/2 -z-20 h-48 w-[110%] -translate-x-1/2 rounded-[50%] bg-mint-soft opacity-80 blur-3xl" />
+      <Edge variant="hills" side="bottom" />
+      <Cloud className="animate-drift absolute top-24 -left-8 -z-10 w-20 opacity-90 sm:w-28 lg:w-36" />
+      <Cloud className="animate-drift absolute right-[2%] bottom-16 -z-10 hidden w-28 opacity-90 [animation-delay:-6s] lg:block" />
+      <Sparkle className="animate-twinkle absolute bottom-20 left-[4%] -z-10 hidden w-5 [animation-delay:-1.4s] lg:block" />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div className="text-center lg:text-left">
-          <motion.p {...fade(0)} className="kicker">
+          <motion.p {...fade(0)} className="kicker bg-white!">
             <Star className="h-3.5 w-3.5" color="#E8A93A" />
             {t.hero.badge}
           </motion.p>
@@ -40,21 +39,21 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
           <motion.h1
             {...fade(0.08)}
             id="hero-title"
-            className="mt-5 text-[2rem] leading-[1.15] font-bold text-ink sm:text-[2.6rem] lg:text-[3.1rem]"
+            className="mt-4 text-[1.9rem] leading-[1.15] font-bold text-ink sm:text-[2.5rem] lg:text-[2.9rem]"
           >
             <span className="text-sky-deep">{t.hero.titleLead}</span> — {t.hero.title}
           </motion.h1>
 
           <motion.p
             {...fade(0.16)}
-            className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0"
+            className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0"
           >
             {t.hero.subtitle}
           </motion.p>
 
           <motion.div
             {...fade(0.24)}
-            className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
+            className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
           >
             <a href={siteConfig.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-whatsapp">
               <MessageCircle className="h-4.5 w-4.5" aria-hidden />
@@ -66,12 +65,16 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
             </a>
           </motion.div>
 
-          <motion.ul {...fade(0.32)} className="mt-8 flex flex-wrap justify-center gap-2 lg:justify-start">
+          <motion.ul {...fade(0.32)} className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
             {t.hero.chips.map((c, i) => (
               <li
                 key={c}
-                className={`rounded-full px-3.5 py-1.5 text-sm font-bold text-ink ${
-                  ["bg-sky", "bg-mint", "bg-butter"][i % 3]
+                className={`px-4 py-2 text-sm font-bold text-ink ${
+                  [
+                    "rounded-[1.4rem_0.9rem_1.4rem_0.5rem] bg-white",
+                    "rounded-[0.6rem_1.4rem_1rem_1.4rem] bg-mint",
+                    "rounded-[1.4rem_0.6rem_1.3rem_1.1rem] bg-butter",
+                  ][i % 3]
                 }`}
               >
                 {c}
@@ -81,14 +84,15 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
         </div>
 
         <motion.div
-          initial={{ opacity: 0, scale: reduce ? 1 : 0.95 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
-          <div className="absolute -inset-3 -z-10 rotate-3 rounded-[2.75rem] bg-butter sm:-inset-4" />
-          <div className="absolute -inset-3 -z-10 -rotate-2 rounded-[2.75rem] bg-mint/70 sm:-inset-4" />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2.5rem] border-4 border-white bg-sky shadow-lift">
+          {/* Бұлт пішінді фотоның артындағы органикалық дақтар */}
+          <span aria-hidden className="absolute -bottom-3 -left-3 -z-10 h-[62%] w-[58%] rounded-[58%_42%_38%_62%/52%_60%_40%_48%] bg-butter sm:-bottom-5 sm:-left-5" />
+          <span aria-hidden className="absolute -right-2 -bottom-2 -z-10 h-[70%] w-[52%] rounded-[44%_56%_62%_38%/60%_44%_56%_40%] bg-mint sm:-right-4 sm:-bottom-4" />
+          <ShapeFrame shape="cloud" className="aspect-[4/3] w-full">
             {image ? (
               <Image
                 src={image}
@@ -113,9 +117,9 @@ export default function Hero({ image, logo }: { image: string | null; logo: stri
                 </div>
               </div>
             )}
-          </div>
-          <Star className="animate-float absolute -top-4 -right-1 w-8 sm:-top-5 sm:-right-2 sm:w-12" />
-          <Sparkle className="animate-twinkle absolute -bottom-4 -left-3 w-7" color="#7CC9E6" />
+          </ShapeFrame>
+          <Sun className="animate-float-slow absolute -top-3 left-1 w-11 sm:w-14" />
+          <Balloon className="animate-float absolute -top-5 right-0 w-6 sm:-top-8 sm:w-8" />
         </motion.div>
       </div>
     </section>

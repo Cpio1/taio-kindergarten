@@ -1,12 +1,13 @@
 "use client";
 
 import { Menu, Phone, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LANGS } from "@/lib/i18n";
 import Brand from "./Brand";
 import { useLang } from "./LanguageProvider";
 
-const NAV_IDS = ["home", "about", "groups", "food", "gallery", "documents", "contacts"] as const;
+/* Басты бетке логотип апарады, сондықтан ол мәзірде қайталанбайды */
+const NAV_IDS = ["about", "groups", "food", "gallery", "parents", "documents", "contacts"] as const;
 
 function LangSwitch({ className = "" }: { className?: string }) {
   const { lang, setLang, t } = useLang();
@@ -36,6 +37,7 @@ export default function Header({ logo }: { logo: string | null }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("home");
+  const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -45,12 +47,12 @@ export default function Header({ logo }: { logo: string | null }) {
   }, []);
 
   useEffect(() => {
-    const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(
+    const sections = ["home", ...NAV_IDS].map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null,
     );
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
+      { rootMargin: "-25% 0px -74% 0px" },
     );
     sections.forEach((s) => observer.observe(s));
     return () => observer.disconnect();
@@ -60,22 +62,25 @@ export default function Header({ logo }: { logo: string | null }) {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const onResize = () => window.innerWidth >= 1024 && setOpen(false);
+    const onOutside = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
     window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onOutside);
     window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onOutside);
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+    <header ref={root} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
       <div
         className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[1.5rem] border px-3 py-2 backdrop-blur-xl transition-all duration-300 sm:px-4 ${
           scrolled || open ? "border-white bg-white/85 shadow-soft" : "border-white/60 bg-white/55"
         }`}
       >
-        <a href="#home" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+        <a href="#home" aria-label={`TAIO — ${t.nav.home}`} className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
           <Brand logo={logo} size={40} />
           <span className="font-display text-lg font-bold tracking-wide text-ink">TAIO</span>
         </a>
@@ -87,7 +92,7 @@ export default function Header({ logo }: { logo: string | null }) {
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className={`rounded-full px-3 py-2 text-[0.88rem] font-semibold transition-colors ${
+                  className={`block rounded-full px-2.5 py-2 text-[0.88rem] whitespace-nowrap xl:px-3 font-semibold transition-colors ${
                     active === id ? "bg-sky-soft text-sky-darker" : "text-ink-soft hover:bg-sky-soft/70 hover:text-ink"
                   }`}
                 >

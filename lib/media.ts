@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { imageSize } from "image-size";
+import { withBasePath } from "./base-path";
 
 /**
  * Файлдарды build кезінде public/ ішінен іздейді.
@@ -18,13 +20,16 @@ const IMAGE_EXT = /\.(jpe?g|png|webp|avif)$/i;
 const VIDEO_EXT = /\.(mp4|webm|mov)$/i;
 const LOGO_EXT = /\.(svg|png|webp|jpe?g)$/i;
 
+/** width/height — EXIF бұрылысын ескергендегі нақты өлшем (галерея фотоны қимай көрсетуі үшін) */
+export type Photo = { src: string; width: number; height: number };
+
 export type SiteMedia = {
   hero: string | null;
   video: { src: string; type: string } | null;
   aboutImage: string | null;
   logo: string | null;
   food: string[];
-  gallery: string[];
+  gallery: Photo[];
 };
 
 const base = (file: string) => file.replace(/\.[^.]+$/, "").toLowerCase();
@@ -47,7 +52,13 @@ function list(dir: string): string[] {
   }
 }
 
-const url = (prefix: string, file: string) => `${prefix}/${encodeURIComponent(file)}`;
+const url = (prefix: string, file: string) => withBasePath(`${prefix}/${encodeURIComponent(file)}`);
+
+function photo(file: string): Photo {
+  const { width, height, orientation = 1 } = imageSize(fs.readFileSync(path.join(IMAGES_DIR, file)));
+  const rotated = orientation >= 5;
+  return { src: url("/images", file), width: rotated ? height : width, height: rotated ? width : height };
+}
 
 const videoType = (file: string) => {
   const ext = file.split(".").pop()?.toLowerCase();
@@ -97,7 +108,7 @@ export function getSiteMedia(): SiteMedia {
     aboutImage,
     logo,
     food: images.filter(isFood).map((f) => url("/images", f)),
-    gallery: images.filter((f) => !isFood(f)).map((f) => url("/images", f)),
+    gallery: images.filter((f) => !isFood(f)).map(photo),
   };
   return cache;
 }

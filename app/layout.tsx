@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Nunito } from "next/font/google";
+import { withBasePath } from "@/lib/base-path";
 import { getSiteMedia } from "@/lib/media";
 import { siteUrl } from "@/lib/site-url";
 import { siteConfig } from "@/lib/site-config";
@@ -19,7 +20,7 @@ const description =
 
 export async function generateMetadata(): Promise<Metadata> {
   const { hero, logo } = getSiteMedia();
-  const icon = logo ?? "/favicon.svg";
+  const icon = logo ?? withBasePath("/favicon.svg");
 
   return {
     metadataBase: new URL(siteUrl),
@@ -48,11 +49,12 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "kk_KZ",
       alternateLocale: ["ru_RU"],
       type: "website",
-      ...(hero ? { images: [{ url: hero, alt: "TAIO балабақшасы" }] } : {}),
+      ...(hero ? { images: [{ url: new URL(hero, siteUrl), alt: "TAIO балабақшасы" }] } : {}),
     },
     twitter: { card: hero ? "summary_large_image" : "summary", title, description },
     formatDetection: { telephone: false, address: false, email: false },
-    other: { "color-scheme": "light only" },
+    /* Браузер бетті өздігінен аудармауы үшін: тіл тек ҚАЗ/РУС батырмасымен ауысады */
+    other: { "color-scheme": "light only", google: "notranslate" },
   };
 }
 
@@ -90,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="kk"
+      translate="no"
       className={nunito.variable}
       style={{ colorScheme: "light", backgroundColor: "#ffffff" }}
       suppressHydrationWarning
