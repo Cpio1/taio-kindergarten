@@ -4,7 +4,7 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · ҚАЗ / РУС · ә
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000/taio-kindergarten
+npm run dev     # http://localhost:3000
 npm run build   # статикалық сборка → out/
 ```
 
@@ -29,10 +29,9 @@ npm run build   # статикалық сборка → out/
 
 Мәтіндер (қазақша және орысша) — `lib/i18n.ts`.
 
-## Жариялау — GitHub Pages
+## Жариялау — GitHub Pages, https://taiokids.edu.kz
 
-`main` тармағына әр `git push` жасалғанда `.github/workflows/deploy.yml` сайтты жинап, жариялайды:
-https://cpio1.github.io/taio-kindergarten/
+`main` тармағына әр `git push` жасалғанда `.github/workflows/deploy.yml` сайтты жинап, жариялайды.
 
-Өз доменіңізге көшсеңіз, `lib/base-path.ts` ішіндегі `BASE_PATH` мәнін `""` деп өзгертіп,
-`NEXT_PUBLIC_SITE_URL=https://domain.kz` айнымалысын қосыңыз (SEO, sitemap үшін).
+Домен GitHub → Settings → Pages → Custom domain өрісінде орнатылған (Actions арқылы жариялағанда `CNAME` файлы қажет емес).
+Домен ауысса, `lib/site-url.ts` файлын жаңартыңыз; сайт ішкі жолға көшсе — `lib/base-path.ts` файлын да.
